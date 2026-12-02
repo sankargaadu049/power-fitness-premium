@@ -476,6 +476,148 @@ a {
   }
 }
 
+/* COACHES PAGE */
+
+.page-hero {
+  padding: 100px 7%;
+  background:
+    radial-gradient(circle at 80% 50%, #35090d, transparent 45%),
+    #080808;
+  border-bottom: 1px solid #292929;
+}
+
+.page-hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(65px, 10vw, 110px);
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.page-hero h1 span {
+  color: var(--red);
+}
+
+.page-hero > p:last-child {
+  max-width: 550px;
+  margin-top: 25px;
+  color: var(--grey);
+  line-height: 1.8;
+}
+
+.coach-section h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(45px, 7vw, 75px);
+  font-weight: 900;
+}
+
+.coach-section h2 span {
+  color: var(--red);
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 45px;
+}
+
+.coach-card {
+  background: #121212;
+  border: 1px solid #292929;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.coach-card:hover {
+  border-color: var(--red);
+  transform: translateY(-6px);
+}
+
+.coach-photo {
+  height: 330px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3b090d, #171717);
+}
+
+.coach-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.coach-photo span {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  padding: 10px 14px;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.coach-info {
+  padding: 28px;
+}
+
+.coach-info h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+}
+
+.coach-role {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0 18px;
+}
+
+.coach-description {
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.coach-details {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #333;
+}
+
+.coach-details p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.coach-details strong {
+  color: white;
+}
+
+@media (max-width: 650px) {
+  .page-hero {
+    padding: 75px 6%;
+  }
+
+  .coach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-photo {
+    height: 300px;
+  }
+
+  .coach-info {
+    padding: 23px;
+  }
+}
+
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-content {
     animation: fadeUp 0.9s ease both;
