@@ -1,1 +1,243 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Champions | Power Fitness</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111;
+  padding: 22px 6%;
+  border-bottom: 2px solid #e50914;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: white;
+  font-size: 23px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #e50914;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #e50914;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 15px 40px;
+}
+
+.hero p {
+  color: #e50914;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin: 15px 0;
+  font-weight: 900;
+}
+
+.hero h1 span {
+  color: #e50914;
+}
+
+.hero .line {
+  width: 75px;
+  height: 4px;
+  background: #e50914;
+  margin: 20px auto;
+}
+
+.gallery {
+  padding: 20px 6% 80px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.photo {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.photo:hover {
+  transform: translateY(-7px);
+  border-color: #e50914;
+  box-shadow: 0 8px 25px #e5091433;
+}
+
+.photo img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+footer {
+  background: #111;
+  border-top: 2px solid #e50914;
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.viewer img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+@media(max-width: 750px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .photo img {
+    height: 220px;
+  }
+
+  header {
+    justify-content: center;
+  }
+}
+
+@media(max-width: 380px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">POWER<span>FITNESS.</span></a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="coach.html">Coach</a>
+    <a href="transformations.html">Transformations</a>
+    <a href="champions.html">Champions</a>
+    <a href="membership.html">Join Now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p>STRENGTH • DISCIPLINE • SUCCESS</p>
+  <h1>OUR <span>CHAMPIONS.</span></h1>
+  <div class="line"></div>
+</section>
+
+<section class="gallery">
+
+  <div class="photo"><img src="imagel/1796487551468.jpg" alt="Champion 1" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/1796487561100.jpg" alt="Champion 2" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261129-WA0012.jpg" alt="Champion 3" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261129-WA0014.jpg" alt="Champion 4" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261129-WA0016.jpg" alt="Champion 5" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261129-WA0021.jpg" alt="Champion 6" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261129-WA0028.jpg" alt="Champion 7" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261129-WA0033.jpg" alt="Champion 8" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261202-WA0004.jpg" alt="Champion 9" onclick="showPhoto(this)"></div>
+
+  <div class="photo"><img src="imagel/IMG-20261202-WA0006.jpg" alt="Champion 10" onclick="showPhoto(this)"></div>
+
+</section>
+
+<div class="viewer" id="viewer" onclick="closePhoto()">
+  <span class="close">&times;</span>
+  <img id="largePhoto" alt="Champion Photo">
+</div>
+
+<footer>
+  POWER FITNESS © 2026 | BUILD STRENGTH. BUILD CONFIDENCE.
+</footer>
+
+<script>
+function showPhoto(img) {
+  document.getElementById("largePhoto").src = img.src;
+  document.getElementById("viewer").style.display = "flex";
+}
+
+function closePhoto() {
+  document.getElementById("viewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>
+
