@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration | Power Fitness</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #151515;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 2px solid #e50914;
+}
+
+header h1 {
+  color: #e50914;
+  font-size: 28px;
+}
+
+nav {
+  background: #202020;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #e50914;
+}
+
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #e50914;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #090909;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #b9000a;
+}
+
+.note {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  background: #151515;
+  padding: 20px;
+  color: #aaa;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>POWER FITNESS</h1>
+  <p>START YOUR FITNESS JOURNEY</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="coach.html">Coach</a>
+  <a href="champions.html">Champions</a>
+  <a href="transformations.html">Transformations</a>
+  <a href="registration.html">Registration</a>
+</nav>
+
+<div class="container">
+
+  <h2>JOIN POWER FITNESS</h2>
+  <p class="subtitle">Register Your Membership</p>
+
+  <form id="registrationForm">
+
+    <label>Full Name</label>
+    <input type="text" name="name" placeholder="Enter your name" required>
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone" placeholder="Enter phone number"
+    pattern="[0-9]{10}" maxlength="10" required>
+
+    <label>Email Address</label>
+    <input type="email" name="email" placeholder="Enter email">
+
+    <label>Select Membership Plan</label>
+    <select name="plan" required>
+      <option value="">Choose Your Plan</option>
+      <option value="Base">Base Plan</option>
+      <option value="Pro">Pro Plan</option>
+      <option value="Premium">Premium Plan</option>
+    </select>
+
+    <button type="submit">REGISTER NOW</button>
+
+    <p class="note">
+      Registration details will be connected to the database later.
+    </p>
+
+  </form>
+</div>
+
+<footer>
+  © 2026 Power Fitness. All Rights Reserved.
+</footer>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  alert("Registration form is ready! Database connection will be added later.");
+});
+</script>
+
+</body>
+</html>
