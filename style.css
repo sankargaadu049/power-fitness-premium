@@ -753,4 +753,108 @@ a {
   }
 }
 
+/* ===== POWER FITNESS PREMIUM ANIMATIONS ===== */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Page reveal */
+body {
+    animation: pageReveal 1s ease both;
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Premium red light background */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 0, 0, 0.13);
+    filter: blur(100px);
+    border-radius: 50%;
+    top: 10%;
+    right: 5%;
+    pointer-events: none;
+    animation: redGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes redGlow {
+    from {
+        transform: translate(0, 0);
+        opacity: 0.5;
+    }
+    to {
+        transform: translate(-60px, 40px);
+        opacity: 1;
+    }
+}
+
+/* Premium card hover */
+.card,
+.coach-card,
+.pricing-card,
+.transform-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover,
+.coach-card:hover,
+.pricing-card:hover,
+.transform-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(255, 0, 0, 0.18);
+}
+
+/* Premium buttons */
+button,
+.btn,
+.join-btn {
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+.join-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* Image reveal */
+img {
+    transition: transform 0.5s ease;
+}
+
+.card:hover img,
+.coach-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
 
