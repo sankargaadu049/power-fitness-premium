@@ -1,1 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership | Power Fitness</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.membership {
+  background: #080808;
+  color: white;
+  min-height: 100vh;
+  padding: 45px 6%;
+  text-align: center;
+}
+.membership h1 {
+  font-size: 38px;
+  color: #ff2929;
+  margin-bottom: 10px;
+}
+.membership .intro {
+  color: #bbb;
+  margin-bottom: 35px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+.plan {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 28px 20px;
+  transition: .3s;
+}
+.plan:hover {
+  border-color: red;
+  transform: translateY(-7px);
+}
+.plan h2 {
+  color: #ff3030;
+}
+.price {
+  font-size: 35px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+.price span {
+  font-size: 14px;
+  color: #aaa;
+}
+.plan ul {
+  list-style: none;
+  padding: 0;
+  line-height: 2.5;
+  color: #ddd;
+}
+.plan li::before {
+  content: "✓ ";
+  color: #ff3030;
+  font-weight: bold;
+}
+.plan a {
+  display: block;
+  background: #ed2020;
+  color: white;
+  padding: 13px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.plan a:hover {
+  background: #b90000;
+}
+</style>
+</head>
+
+<body>
+
+<section class="membership">
+
+<h1>OUR MEMBERSHIP PLANS</h1>
+<p class="intro">Choose Your Fitness Journey</p>
+
+<div class="plans">
+
+<div class="plan">
+<h2>GENERAL</h2>
+<div class="price">₹699 <span>/ month</span></div>
+<ul>
+<li>Gym Equipment Access</li>
+<li>Strength Training</li>
+<li>General Workout Guidance</li>
+</ul>
+<a href="registration.html">JOIN NOW</a>
+</div>
+
+<div class="plan">
+<h2>CARDIO + GENERAL</h2>
+<div class="price">₹1,299 <span>/ month</span></div>
+<ul>
+<li>All General Facilities</li>
+<li>Treadmill Access</li>
+<li>Cardio Workouts</li>
+<li>Strength Training</li>
+</ul>
+<a href="registration.html">JOIN NOW</a>
+</div>
+
+<div class="plan">
+<h2>PERSONAL TRAINING</h2>
+<div class="price">₹3,499 <span>/ month</span></div>
+<ul>
+<li>Personal Trainer Guidance</li>
+<li>Individual Workout Plan</li>
+<li>Exercise Technique Guidance</li>
+<li>Progress Tracking</li>
+</ul>
+<a href="registration.html">JOIN NOW</a>
+</div>
+
+</div>
+</section>
+
+</body>
+</html>
+
