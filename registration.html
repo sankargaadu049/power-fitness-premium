@@ -172,12 +172,58 @@ footer {
   © 2026 Power Fitness. All Rights Reserved.
 </footer>
 
-<script>
-document.getElementById("registrationForm").addEventListener("submit", function(event) {
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "నీ Firebase API KEY",
+  authDomain: "power-fitness-website-91ba6.firebaseapp.com",
+  projectId: "power-fitness-website-91ba6",
+  storageBucket: "power-fitness-website-91ba6.firebasestorage.app",
+  messagingSenderId: "204444723710",
+  appId: "1:204444723710:web:cbda1952b7c8f59926b8af"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("registrationForm");
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  alert("Registration form is ready! Database connection will be added later.");
+
+  const name = form.elements["name"].value.trim();
+  const phone = form.elements["phone"].value.trim();
+  const email = form.elements["email"].value.trim();
+  const plan = form.elements["plan"].value;
+
+  try {
+    await addDoc(collection(db, "Registrations"), {
+      name,
+      phone,
+      email,
+      plan,
+      createdAt: serverTimestamp()
+    });
+
+    alert("Registration Successful!");
+    form.reset();
+
+  } catch (error) {
+    console.error("Firebase Error:", error);
+    alert("Registration failed. Please try again.");
+  }
 });
 </script>
+  
 
 </body>
 </html>
