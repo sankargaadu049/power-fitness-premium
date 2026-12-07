@@ -726,6 +726,83 @@ a {
   margin-top: 18px;
 }
 
+
+/* POWER FITNESS SIGNATURE DUMBBELL */
+
+.dumbbell-showcase {
+  min-height: 280px;
+  background: radial-gradient(ellipse, #260609, #080808 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dumbbell-glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  background: #ff1010;
+  filter: blur(85px);
+  opacity: .3;
+}
+
+.dumbbell-3d {
+  width: 220px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: powerFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px #ff000077);
+}
+
+.dumbbell-3d .bar {
+  width: 145px;
+  height: 13px;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#fff,#777,#222,#aaa);
+}
+
+.dumbbell-3d .weight {
+  position: absolute;
+  width: 35px;
+  height: 65px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#222,#aaa,#333,#111);
+  border: 2px solid #aaa;
+  z-index: 2;
+}
+
+.dumbbell-3d .left {
+  left: 20px;
+}
+
+.dumbbell-3d .right {
+  right: 20px;
+}
+
+.dumbbell-showcase p {
+  color: #ff3030;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-align: center;
+}
+
+@keyframes powerFloat {
+  0%,100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
 .coach-details p {
   color: #bbb;
   margin: 12px 0;
