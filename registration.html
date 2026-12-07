@@ -161,10 +161,6 @@ footer {
 
     <button type="submit">REGISTER NOW</button>
 
-    <p class="note">
-      Registration details will be connected to the database later.
-    </p>
-
   </form>
 </div>
 
@@ -172,7 +168,7 @@ footer {
   © 2026 Power Fitness. All Rights Reserved.
 </footer>
 
-
+  
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
@@ -207,10 +203,10 @@ form.addEventListener("submit", async (event) => {
 
   try {
     await addDoc(collection(db, "Registrations"), {
-      name,
-      phone,
-      email,
-      plan,
+      name: name,
+      phone: phone,
+      email: email,
+      plan: plan,
       createdAt: serverTimestamp()
     });
 
@@ -224,6 +220,5 @@ form.addEventListener("submit", async (event) => {
 });
 </script>
   
-
 </body>
 </html>
