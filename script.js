@@ -1,5 +1,4 @@
 
-alert("POWER FITNESS ANIMATIONS JS LOADED!");
 
 document.addEventListener("DOMContentLoaded", () => {
     const elements = document.querySelectorAll(
