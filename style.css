@@ -1000,8 +1000,90 @@ img {
     }
 }
 
+/* POWER FITNESS 3D DUMBBELL */
 
+.dumbbell-showcase {
+  min-height: 260px;
+  background: #080808;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  gap: 35px;
+}
 
+.dumbbell-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: #ff1717;
+  filter: blur(90px);
+  opacity: 0.3;
+  border-radius: 50%;
+}
 
+.dumbbell-3d {
+  position: relative;
+  width: 220px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: dumbbellFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 12px 18px #ff171755);
+}
 
+.dumbbell-3d .bar {
+  width: 145px;
+  height: 13px;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg, #fff, #777, #222, #aaa
+  );
+  z-index: 1;
+}
 
+.dumbbell-3d .weight {
+  position: absolute;
+  width: 35px;
+  height: 65px;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg, #222, #999, #333, #111
+  );
+  border: 2px solid #aaa;
+  z-index: 2;
+}
+
+.dumbbell-3d .left {
+  left: 20px;
+}
+
+.dumbbell-3d .right {
+  right: 20px;
+}
+
+.dumbbell-showcase p {
+  color: #ff2929;
+  font-size: 12px;
+  letter-spacing: 5px;
+  font-weight: 800;
+  text-align: center;
+}
+
+@keyframes dumbbellFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+@media(max-width: 480px) {
+  .dumbbell-showcase {
+    min-height: 220px;
+  }
+}
