@@ -210,8 +210,21 @@ form.addEventListener("submit", async (event) => {
       createdAt: serverTimestamp()
     });
 
-    alert("Registration Successful!");
-    form.reset();
+    
+const message = `POWER FITNESS - NEW REGISTRATION
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Plan: ${plan}
+
+Please contact this customer.`;
+
+const whatsappURL = "https://wa.me/919985008615?text=" + encodeURIComponent(message);
+
+form.reset();
+window.location.href = whatsappURL;
+
 
   } catch (error) {
     console.error("Firebase Error:", error);
